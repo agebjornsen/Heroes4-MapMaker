@@ -1,0 +1,15 @@
+# made by "py h4map.py setup" from your own copy of the game; never share it
+data/
+*.lages/
+game_folder.txt
+spillmappe.txt
+
+# the maps you make
+output/
+work/
+maplog.tsv
+ut/
+arbeid/
+kartlogg.tsv
+
+__pycache__/

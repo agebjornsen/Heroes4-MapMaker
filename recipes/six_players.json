@@ -1,0 +1,33 @@
+{
+  "name": "Six Players",
+  "description": "Six players in a ring, each in their own home zone, with four middle zones and four neutral towns to fight over. One human and five computer players, each with a different town type.",
+  "difficulty": 2,
+  "extra_growth": {"share": 0.5, "for": "computer"},
+  "computer_help": {"guards_down": 1, "resources_per_day": [750, 2, 2, 1, 1, 1, 1]},
+  "zones": [
+    {"id": "home1", "type": "player", "size": 1.0, "position": [0.62, 0.0]},
+    {"id": "home2", "type": "player", "size": 1.0, "position": [0.31, 0.54], "computer": true, "town_type": "Haven"},
+    {"id": "home3", "type": "player", "size": 1.0, "position": [-0.31, 0.54], "computer": true, "town_type": "Academy"},
+    {"id": "home4", "type": "player", "size": 1.0, "position": [-0.62, 0.0], "computer": true, "town_type": "Necropolis"},
+    {"id": "home5", "type": "player", "size": 1.0, "position": [-0.31, -0.54], "computer": true, "town_type": "Asylum"},
+    {"id": "home6", "type": "player", "size": 1.0, "position": [0.31, -0.54], "computer": true, "town_type": "Stronghold"},
+    {"id": "mid1", "type": "middle", "size": 0.9, "position": [0.2, 0.2], "neutral_town": true},
+    {"id": "mid2", "type": "middle", "size": 0.9, "position": [-0.2, 0.2], "neutral_town": true},
+    {"id": "mid3", "type": "middle", "size": 0.9, "position": [-0.2, -0.2], "neutral_town": true},
+    {"id": "mid4", "type": "middle", "size": 0.9, "position": [0.2, -0.2], "neutral_town": true}
+  ],
+  "connections": [
+    {"between": ["home1", "mid1"], "openings": 1, "guard": 3},
+    {"between": ["home1", "mid4"], "openings": 1, "guard": 3},
+    {"between": ["home2", "mid1"], "openings": 2, "guard": 3},
+    {"between": ["home3", "mid2"], "openings": 2, "guard": 3},
+    {"between": ["home4", "mid2"], "openings": 1, "guard": 3},
+    {"between": ["home4", "mid3"], "openings": 1, "guard": 3},
+    {"between": ["home5", "mid3"], "openings": 2, "guard": 3},
+    {"between": ["home6", "mid4"], "openings": 2, "guard": 3},
+    {"between": ["mid1", "mid2"], "openings": 1, "guard": 4},
+    {"between": ["mid2", "mid3"], "openings": 1, "guard": 4},
+    {"between": ["mid3", "mid4"], "openings": 1, "guard": 4},
+    {"between": ["mid4", "mid1"], "openings": 1, "guard": 4}
+  ]
+}

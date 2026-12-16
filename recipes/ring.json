@@ -1,0 +1,31 @@
+{
+  "name": "Ring",
+  "description": "Four players in a ring around a rich middle zone with a neutral town, and a lake between neighbours (like Wheel of Misfortune). Water separates the neighbours, so every road goes through the middle: each home zone has two guarded entrances to it. One human and three computer players. The computer players get extra growth, extra resources every day and weaker guards inside their home zones, but the entrances to the middle are at full strength. The monsters in the middle are one level weaker, except those of level 4.",
+  "difficulty": 2,
+  "extra_growth": {
+    "share": [0.5, 0.5, 0.25, 0.25],
+    "for": "computer"
+  },
+  "computer_help": {
+    "guards_down": 1,
+    "include_passages": false,
+    "resources_per_day": [750, 2, 2, 1, 1, 1, 1]
+  },
+  "zones": [
+    {"id": "home1", "type": "player", "size": 1.0},
+    {"id": "home2", "type": "player", "size": 1.0, "computer": true},
+    {"id": "home3", "type": "player", "size": 1.0, "computer": true},
+    {"id": "home4", "type": "player", "size": 1.0, "computer": true},
+    {"id": "lake1", "type": "lake", "size": 0.4},
+    {"id": "lake2", "type": "lake", "size": 0.4},
+    {"id": "lake3", "type": "lake", "size": 0.4},
+    {"id": "lake4", "type": "lake", "size": 0.4},
+    {"id": "middle", "type": "middle", "size": 1.6, "guards_down": 1, "keep_level_4": true, "neutral_town": true}
+  ],
+  "connections": [
+    {"between": [ "home1", "middle" ], "openings": 2, "guard": 3},
+    {"between": [ "home2", "middle" ], "openings": 2, "guard": 3},
+    {"between": [ "home3", "middle" ], "openings": 2, "guard": 3},
+    {"between": [ "home4", "middle" ], "openings": 2, "guard": 3}
+  ]
+}

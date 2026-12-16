@@ -1,0 +1,848 @@
+{
+ "name": "Six Realms",
+ "description": "A large map for six players: six realms around a central land, with seas at the edge between the realms. Canals run from the seas to a ring of water around the central land, so all the seas are connected and boats sail under the bridges. Each realm has its own landscape and three towns of the same type: the home town and two neutral ones. Bridges lead into the middle (two from each realm) and to the neighbouring realms, and portals cross the map to the realm on the opposite side. Underground there are small caves below each homeland, with narrow corridors to the deep, where there is one more town. One human and five computer players, with the same help as in Close Quarters: all help once a week, one level a week and an open homeland.",
+ "difficulty": 2,
+ "min_size": 304,
+ "realms": [
+  {
+   "landscape": "snow",
+   "town_types": [
+    "Academy"
+   ]
+  },
+  {
+   "landscape": "sand",
+   "town_types": [
+    "Stronghold"
+   ]
+  },
+  {
+   "landscape": "volcanic",
+   "town_types": [
+    "Asylum"
+   ]
+  },
+  {
+   "landscape": "volcanic",
+   "town_types": [
+    "Necropolis"
+   ]
+  },
+  {
+   "landscape": "grass",
+   "town_types": [
+    "Haven"
+   ]
+  },
+  {
+   "landscape": "grass",
+   "town_types": [
+    "Preserve"
+   ]
+  }
+ ],
+ "extra_growth": {
+  "share": [
+   0.5,
+   0.5,
+   0.25,
+   0.25
+  ],
+  "for": "computer"
+ },
+ "computer_help": {
+  "guards_down": 1,
+  "include_passages": false,
+  "resources_per_week": [
+   7750,
+   19,
+   19,
+   9,
+   9,
+   9,
+   9
+  ],
+  "weekly_from_day": 1,
+  "levels_per_week": 1,
+  "open_homeland": true
+ },
+ "better_artifacts_underground": 0.5,
+ "portals": [
+  [
+   "coast1",
+   "coast4"
+  ],
+  [
+   "coast2",
+   "coast5"
+  ],
+  [
+   "coast3",
+   "coast6"
+  ],
+  [
+   "valley1",
+   "valley4"
+  ],
+  [
+   "valley2",
+   "valley5"
+  ],
+  [
+   "valley3",
+   "valley6"
+  ]
+ ],
+ "waterways": {
+  "around": "middle",
+  "to": [
+   "sound1",
+   "sound2",
+   "sound3",
+   "sound4",
+   "sound5",
+   "sound6"
+  ],
+  "width": 7
+ },
+ "zones": [
+  {
+   "id": "home1",
+   "type": "player",
+   "size": 1.0,
+   "position": [
+    0.66,
+    0.0
+   ],
+   "realm": 0
+  },
+  {
+   "id": "coast1",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    0.38,
+    -0.11
+   ],
+   "realm": 0,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "valley1",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    0.38,
+    0.11
+   ],
+   "realm": 0,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "home2",
+   "type": "player",
+   "size": 1.0,
+   "position": [
+    0.33,
+    0.57
+   ],
+   "realm": 1,
+   "computer": true
+  },
+  {
+   "id": "coast2",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    0.29,
+    0.28
+   ],
+   "realm": 1,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "valley2",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    0.1,
+    0.39
+   ],
+   "realm": 1,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "home3",
+   "type": "player",
+   "size": 1.0,
+   "position": [
+    -0.33,
+    0.57
+   ],
+   "realm": 2,
+   "computer": true
+  },
+  {
+   "id": "coast3",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    -0.1,
+    0.39
+   ],
+   "realm": 2,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "valley3",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    -0.29,
+    0.28
+   ],
+   "realm": 2,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "home4",
+   "type": "player",
+   "size": 1.0,
+   "position": [
+    -0.66,
+    0.0
+   ],
+   "realm": 3,
+   "computer": true
+  },
+  {
+   "id": "coast4",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    -0.38,
+    0.11
+   ],
+   "realm": 3,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "valley4",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    -0.38,
+    -0.11
+   ],
+   "realm": 3,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "home5",
+   "type": "player",
+   "size": 1.0,
+   "position": [
+    -0.33,
+    -0.57
+   ],
+   "realm": 4,
+   "computer": true
+  },
+  {
+   "id": "coast5",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    -0.29,
+    -0.28
+   ],
+   "realm": 4,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "valley5",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    -0.1,
+    -0.39
+   ],
+   "realm": 4,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "home6",
+   "type": "player",
+   "size": 1.0,
+   "position": [
+    0.33,
+    -0.57
+   ],
+   "realm": 5,
+   "computer": true
+  },
+  {
+   "id": "coast6",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    0.1,
+    -0.39
+   ],
+   "realm": 5,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "valley6",
+   "type": "middle",
+   "size": 0.45,
+   "position": [
+    0.29,
+    -0.28
+   ],
+   "realm": 5,
+   "neutral_town": true,
+   "garrison": "weak"
+  },
+  {
+   "id": "middle",
+   "type": "middle",
+   "size": 0.7,
+   "landscape": "magic",
+   "neutral_town": true,
+   "keep_level_4": true
+  },
+  {
+   "id": "sound1",
+   "type": "sea",
+   "size": 0.3,
+   "position": [
+    0.71,
+    0.41
+   ]
+  },
+  {
+   "id": "sound2",
+   "type": "sea",
+   "size": 0.3,
+   "position": [
+    0.0,
+    0.82
+   ]
+  },
+  {
+   "id": "sound3",
+   "type": "sea",
+   "size": 0.3,
+   "position": [
+    -0.71,
+    0.41
+   ]
+  },
+  {
+   "id": "sound4",
+   "type": "sea",
+   "size": 0.3,
+   "position": [
+    -0.71,
+    -0.41
+   ]
+  },
+  {
+   "id": "sound5",
+   "type": "sea",
+   "size": 0.3,
+   "position": [
+    -0.0,
+    -0.82
+   ]
+  },
+  {
+   "id": "sound6",
+   "type": "sea",
+   "size": 0.3,
+   "position": [
+    0.71,
+    -0.41
+   ]
+  },
+  {
+   "id": "cave1",
+   "type": "middle",
+   "size": 0.35,
+   "under": "home1",
+   "position": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "cave2",
+   "type": "middle",
+   "size": 0.35,
+   "under": "home2",
+   "position": [
+    0.25,
+    0.43
+   ]
+  },
+  {
+   "id": "cave3",
+   "type": "middle",
+   "size": 0.35,
+   "under": "home3",
+   "position": [
+    -0.25,
+    0.43
+   ]
+  },
+  {
+   "id": "cave4",
+   "type": "middle",
+   "size": 0.35,
+   "under": "home4",
+   "position": [
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "cave5",
+   "type": "middle",
+   "size": 0.35,
+   "under": "home5",
+   "position": [
+    -0.25,
+    -0.43
+   ]
+  },
+  {
+   "id": "cave6",
+   "type": "middle",
+   "size": 0.35,
+   "under": "home6",
+   "position": [
+    0.25,
+    -0.43
+   ]
+  },
+  {
+   "id": "deep",
+   "type": "middle",
+   "size": 0.6,
+   "under": "middle",
+   "guards_up": 0.15,
+   "neutral_town": true
+  },
+  {
+   "id": "rock1",
+   "type": "rock",
+   "size": 1.5,
+   "under": true,
+   "position": [
+    0.54,
+    0.31
+   ]
+  },
+  {
+   "id": "rock2",
+   "type": "rock",
+   "size": 1.5,
+   "under": true,
+   "position": [
+    0.0,
+    0.62
+   ]
+  },
+  {
+   "id": "rock3",
+   "type": "rock",
+   "size": 1.5,
+   "under": true,
+   "position": [
+    -0.54,
+    0.31
+   ]
+  },
+  {
+   "id": "rock4",
+   "type": "rock",
+   "size": 1.5,
+   "under": true,
+   "position": [
+    -0.54,
+    -0.31
+   ]
+  },
+  {
+   "id": "rock5",
+   "type": "rock",
+   "size": 1.5,
+   "under": true,
+   "position": [
+    -0.0,
+    -0.62
+   ]
+  },
+  {
+   "id": "rock6",
+   "type": "rock",
+   "size": 1.5,
+   "under": true,
+   "position": [
+    0.54,
+    -0.31
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "between": [
+    "home1",
+    "coast1"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "home1",
+    "valley1"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "coast1",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley1",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley1",
+    "coast2"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "home2",
+    "coast2"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "home2",
+    "valley2"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "coast2",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley2",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley2",
+    "coast3"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "home3",
+    "coast3"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "home3",
+    "valley3"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "coast3",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley3",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley3",
+    "coast4"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "home4",
+    "coast4"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "home4",
+    "valley4"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "coast4",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley4",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley4",
+    "coast5"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "home5",
+    "coast5"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "home5",
+    "valley5"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "coast5",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley5",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley5",
+    "coast6"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "home6",
+    "coast6"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "home6",
+    "valley6"
+   ],
+   "openings": 1,
+   "guard": 2
+  },
+  {
+   "between": [
+    "coast6",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley6",
+    "middle"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "valley6",
+    "coast1"
+   ],
+   "guard": 3,
+   "bridge": true
+  },
+  {
+   "between": [
+    "home1",
+    "cave1"
+   ],
+   "tunnel": true
+  },
+  {
+   "between": [
+    "home2",
+    "cave2"
+   ],
+   "tunnel": true
+  },
+  {
+   "between": [
+    "home3",
+    "cave3"
+   ],
+   "tunnel": true
+  },
+  {
+   "between": [
+    "home4",
+    "cave4"
+   ],
+   "tunnel": true
+  },
+  {
+   "between": [
+    "home5",
+    "cave5"
+   ],
+   "tunnel": true
+  },
+  {
+   "between": [
+    "home6",
+    "cave6"
+   ],
+   "tunnel": true
+  },
+  {
+   "between": [
+    "middle",
+    "deep"
+   ],
+   "tunnel": true
+  },
+  {
+   "between": [
+    "cave1",
+    "deep"
+   ],
+   "guard": 3,
+   "corridor": 9
+  },
+  {
+   "between": [
+    "cave2",
+    "deep"
+   ],
+   "guard": 3,
+   "corridor": 9
+  },
+  {
+   "between": [
+    "cave3",
+    "deep"
+   ],
+   "guard": 3,
+   "corridor": 9
+  },
+  {
+   "between": [
+    "cave4",
+    "deep"
+   ],
+   "guard": 3,
+   "corridor": 9
+  },
+  {
+   "between": [
+    "cave5",
+    "deep"
+   ],
+   "guard": 3,
+   "corridor": 9
+  },
+  {
+   "between": [
+    "cave6",
+    "deep"
+   ],
+   "guard": 3,
+   "corridor": 9
+  }
+ ]
+}

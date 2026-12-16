@@ -1,0 +1,107 @@
+# Kartene som følger med spillet (GOG, Complete). Bare disse brukes når motoren lærer av spillets kart,
+# så egne og nedlastede kart i maps\ ikke påvirker resultatet. Stiene er relative til maps\.
+A Land without a King.h4c
+A Tale of Two Enemies.h4c
+Ancestral Home.h4c
+Bandits of the Rifen Maze.h4c
+Barbarians from Below.h4c
+Beebee and the Three Pigs.h4c
+Beyond the lake.h4c
+Boring's Mountain.h4c
+Chasing Reptiles.h4c
+Conquest of Four lakes.h4c
+Contest Maps\Black Jack.h4c
+Contest Maps\Cat and Mouse.h4c
+Contest Maps\Dannte.h4c
+Contest Maps\Diaspora.h4c
+Contest Maps\Final Grounds.h4c
+Contest Maps\Heart of Winter.h4c
+Contest Maps\Internal Conflict.h4c
+Contest Maps\Peasants Revolt.h4c
+Contest Maps\Season of Sorrow.h4c
+Contest Maps\Seven Steps To Glory.h4c
+Contest Maps\Shadowsinforest.h4c
+Contest Maps\Split Personalities.h4c
+Contest Maps\The Desert and the Jungle.h4c
+Contest Maps\The Eye of the Beholder.h4c
+Contest Maps\The Four Horsemen.h4c
+Contest Maps\The Middle.h4c
+Contest Maps\The Pains of Glory.h4c
+Contest Maps\The Pass.h4c
+Contest Maps\Vengeance of the Undead.h4c
+Contest Maps\Who First.h4c
+Cross Island.h4c
+Danger in the Trees.h4c
+Death from Above.h4c
+Demonary of Doom.h4c
+Dog Days.h4c
+Dungeon Crawl.h4c
+Escape from Biggun's Playground.h4c
+Field of Life.h4c
+Fire and Ice.h4c
+Forest Frenzy.h4c
+Gold Rush.h4c
+Gory Days.h4c
+Griffin's Gold.h4c
+Gulf of Nayr.h4c
+Harpy Horde (Allied).h4c
+Harpy Horde.h4c
+Head of the Dragon.h4c
+Hell hath no fury.h4c
+Horseplay.h4c
+Ice Age.h4c
+In War with the In-Laws.h4c
+Jester's Revenge.h4c
+Jungle Fever.h4c
+Just Another Mine War.h4c
+Knight Time.h4c
+Knight's Gauntlet.h4c
+Land of our Forefathers.h4c
+Land of the Lamp.h4c
+Last Man Standing.h4c
+Lucky Charm.h4c
+Mage Realm.h4c
+Magic Middle (allied).h4c
+Magic Middle.h4c
+Magic Plains.h4c
+Manifestations.h4c
+Maranthea's Isle.h4c
+Marauders of the High Seas.h4c
+Midnight Mayhem.h4c
+Nature's Revenge.h4c
+Nefilis's rescue.h4c
+Neutral Colors.h4c
+Parental Guidance.h4c
+Petty Claustrophobia.h4c
+Return of the Devil.h4c
+Revolution.h4c
+River Crossing.h4c
+Rock and a Hard Place.h4c
+Run! Cronx is coming!.h4c
+Sandstorm.h4c
+Sanral's Charge.h4c
+Sea Politics.h4c
+Search for the Old Heroes 2.h4c
+Search for the Old Heroes.h4c
+Siren's Song.h4c
+Sisters of Might and Magic.h4c
+Six Lords at War.h4c
+Skull and Crossbones.h4c
+Straight of Sharks.h4c
+The Beowulf Tales.h4c
+The Dragon's Wrath.h4c
+The Great Wumpus Hunt.h4c
+The Main Road to Victory.h4c
+The Ultimate Mug of Ale.h4c
+Three Queens.h4c
+Turtle Island.h4c
+Unhappy Times.h4c
+Uninvited Guest.h4c
+Valleys of the Damned (Allied).h4c
+Valleys of the Damned.h4c
+War Chest.h4c
+Wheel-of-Misfortune (Allied).h4c
+Wheel-of-Misfortune.h4c
+Witch Hunt.h4c
+Wizard City.h4c
+Zanfas's Challenge.h4c
