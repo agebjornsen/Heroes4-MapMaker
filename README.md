@@ -67,7 +67,7 @@ If Windows does not know the command `py`, try `python` instead.
 | `six_players_strong_middle` | 6 | 152 | | The same, with more help for the computer players | 1-2 min |
 | `scattered` | 4 | 228 | yes | Four continents around a sea, with boats and portals | 2-3 min |
 | `four_realms` | 4 | 228 | yes | Four landscapes divided by water around a central island | 2-3 min |
-| `six_realms` | 6 | 304 | yes | A huge map with bridges, canals and portals | 15-20 min |
+| `six_realms` | 6 | 304 | yes | A huge map with bridges, canals and portals | 20 min to over an hour |
 
 The sizes are the smallest that each form is made for, and also the default. In `duel` and `duel_underground` both
 sides can be played by people. The other forms are made for one person against the computer.
@@ -92,17 +92,18 @@ Options for `make`:
 |---|---|
 | `--name` | File name, and the title in the game. Must be new: finished maps are never overwritten |
 | `--title` | Title in the game, if it should differ from the file name |
-| `--seed` | A number that decides the map. By default the first one you have not used |
+| `--seed` | A number that decides the map. By default the generator picks one you have not used |
 | `--size` | 152, 228 or 304 |
 | `--details` | Shows everything the generator reports |
 
 The same form, size and seed give the same map, as long as the game files and the version of the generator are the
-same. To share a map, send the `.h4c` file.
+same. The generator never picks a seed twice by itself, but you can ask for any seed again with `--seed`. To share a map,
+send the `.h4c` file.
 
 ## When a map is made
 
 It is normal to see lines such as `only 3 of 4 shipyards found room by the sea; trying another layout`. The generator
-starts over with a new seed until the layout works.
+starts over with a new seed until the layout works. For `six_realms` a late restart can add 25 minutes or more.
 
 At the end you get a comparison with the game's own maps. "Too much" and "too little" are not errors. They only show
 where the map differs from what is usual.
@@ -120,6 +121,7 @@ where the map differs from what is usual.
 |---|---|
 | `Could not find Heroes 4` | Run `setup` with `--game` and the folder that contains `heroes4.exe` |
 | `lacks files that are needed` | The game must be the Complete edition, with Winds of War |
+| `Something went wrong inside the generator` | This is a bug. Please report it and include the log file it names |
 | `found no layout that works` | Try again with another `--seed` |
 | `already exists` | Choose another `--name` |
 | The map is not in the game's list | Check that the file is in the `maps` folder of the game, and run `check` on it |
@@ -129,6 +131,20 @@ If nothing seems to work, run `py h4map.py test --setup` and include what it pri
 
 When you report a problem, please include the map file, its log from `work`, which edition of the game you have, and
 whether you use a mod such as Equilibris. If it happened while playing, say roughly where on the map.
+
+Report problems under **Issues** at the top of the project's GitHub page.
+
+## Contributing
+
+Reports from people who play the maps are the most useful help: what was fun, what was too easy or too hard, and what
+looked wrong. New map forms are welcome too.
+
+Pull requests are welcome. The generator is developed in a separate folder with private notes and test maps, so an
+accepted change is added there first and reaches this page with the next update. For anything large, please open an
+issue first.
+
+Two tests do not need the game, and GitHub runs them on every change: `py verktoy/test_sprak.py` (is every message
+translated?) and `py verktoy/test_uten_spill.py`. Please also run `py h4map.py test`, which does need the game.
 
 ## Known limits
 

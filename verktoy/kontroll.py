@@ -41,6 +41,13 @@ def høydelengde(s):
 
 def sjekk_data(d):
     """(feil, merknader) for de utpakkede kartdataene. Ingen feil = kartet kan testes i spillet."""
+    try:
+        return _sjekk_data(d)
+    except (struct.error, IndexError):          # dataene tar slutt midt i noe
+        return ["fila er skadet eller avkortet"], []
+
+
+def _sjekk_data(d):
     feil, merknader = [], []
     try:
         info = h4c.les_hode(d)

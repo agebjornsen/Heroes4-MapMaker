@@ -1,0 +1,28 @@
+# The tests that do not need the game. The map tests (py h4map.py test) read your own copy of Heroes IV,
+# so they can only be run at home.
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.14"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m compileall -q h4map.py verktoy
+      - run: python verktoy/test_sprak.py
+      - run: python verktoy/test_uten_spill.py
+      - run: python h4map.py recipes
+      - run: python h4map.py check-recipe "recipes/*.json"

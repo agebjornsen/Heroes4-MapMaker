@@ -15,6 +15,7 @@ import collections
 import csv
 import datetime
 import heapq
+import itertools
 import math
 import os
 import random
@@ -74,8 +75,11 @@ def brukte_frø(sti=KARTLOGG):
 
 
 def første_ledige_frø(sti=KARTLOGG):
+    """Laveste frø som ikke er brukt. Er 3001 brukt, har 1 og de andre frøene på veien dit alt vært prøvd uten å virke
+    (se lag), så også 1 hoppes over; ellers ville hvert nye kart begynt med de samme mislykkede oppsettene."""
     brukt = brukte_frø(sti)
-    return next(f for f in range(1, len(brukt) + 2) if f not in brukt)
+    opptatt = set(brukt) | {(f - 1) % FRØSTEG + 1 for f in brukt}
+    return next(f for f in itertools.count(1) if f not in opptatt)
 
 
 def logg_kart(filnavn, kartform, s, frø, sti=KARTLOGG):
@@ -108,6 +112,7 @@ def stoy_fri(s, rnd, rute=12):
 
 _START = [None]
 _FYLLES = [False]       # True når landet er formet og fyllingen, som tar tid, er i gang (se lag)
+FRØSTEG = 1000          # går ikke frø 7, prøves 1007, 2007 og så videre (se lag)
 FORMFORSØK = 40         # så mange oppsett prøves i alt, medregnet dem som stopper tidlig
 
 
@@ -2050,8 +2055,10 @@ def skriv_oppsummering(k, oppskrift, klosser, pl, pen, nøytrale, størrelser, p
 
 
 # ---------- hele kartet ----------
-def lag(oppskrift, frø, storrelse, filnavn, kartnavn=None, forsøk=8, historie=None):
-    """historie: en historie (historielag.les) som legges oppå kartet, eller None for et vanlig krigskart."""
+def lag(oppskrift, frø, storrelse, filnavn, kartnavn=None, forsøk=8, historie=None, gjenbruk=False):
+    """historie: en historie (historielag.les) som legges oppå kartet, eller None for et vanlig krigskart.
+    gjenbruk: brukeren har selv bedt om frøet (h4map.py --seed). Da er et brukt frø lov, og kartloggen påvirker ikke
+    hvilket oppsett som velges, så samme frø gir samme kart."""
     feil = sjekk_oppskrift(oppskrift)
     if feil:
         raise Feil("oppskriften har feil:\n" + "\n".join("  - " + f for f in feil))
@@ -2059,13 +2066,17 @@ def lag(oppskrift, frø, storrelse, filnavn, kartnavn=None, forsøk=8, historie=
     if storrelse < minst:
         raise SystemExit(f"kartformen «{oppskrift['navn']}» trenger minst størrelse {minst}, ikke {storrelse}")
     brukt = brukte_frø()
+    if gjenbruk:
+        if frø in brukt:
+            print(f"merk: frø {frø} er brukt før («{brukt[frø]}»); med samme kartform og størrelse blir det samme kart")
+        brukt = {}
     if frø in brukt:
         raise SystemExit(f"frø {frø} er brukt før («{brukt[frø]}»); første ledige frø er {første_ledige_frø()}")
     # et oppsett som ikke lar seg forme (ingen plass til en bro, en by eller et verft), koster bare sekunder og teller
     # ikke som et forsøk; `forsøk` gjelder dem som kom så langt at landet ble fylt
     fylte = 0
     for i in range(FORMFORSØK):
-        f = frø + 1000 * i
+        f = frø + FRØSTEG * i
         _FYLLES[0] = False
         if f in brukt:
             print(f"frø {f} er brukt før («{brukt[f]}»); prøver et nytt oppsett")

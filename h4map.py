@@ -16,7 +16,9 @@ import glob
 import json
 import os
 import re
+import platform
 import sys
+import traceback
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.environ["HEROES4_LANG"] = "en"          # read by the engine when it is imported
@@ -83,6 +85,15 @@ def check_text(what, text):
         raise SystemExit(f"{what} contains {text[e.start]!r}, which Heroes 4 cannot show")
 
 
+def check_name(name):
+    """The name becomes a file name, so Windows must accept it."""
+    if not name.strip(" ."):
+        raise SystemExit("The map needs a name")
+    if (re.search(r'[<>:"/\\|?*\x00-\x1f]', name) or name != name.strip(" .")
+            or re.fullmatch(r"(?i)(con|prn|aux|nul|com\d|lpt\d)(\..*)?", name)):
+        raise SystemExit(f'"{name}" cannot be used as a file name')
+
+
 def cmd_setup(a):
     import oppsett
     sys.stdout.show = re.compile(r"\[\d|Reading|Done")          # the tools also print tables of no use here
@@ -103,8 +114,7 @@ def cmd_recipes(a):
 
 def cmd_make(a):
     need_data()
-    if re.search(r'[<>:"/\\|?*]', a.name) or a.name != a.name.strip(" ."):
-        raise SystemExit(f'"{a.name}" cannot be used as a file name')
+    check_name(a.name)
     import h4c
     import maaling
     import motor
@@ -127,11 +137,20 @@ def cmd_make(a):
     print(f"Making \"{a.name}\": {recipe['navn']}, size {size}, seed {seed}")
     screen = sys.stdout.screen
     with open(logfile, "w", encoding="utf-8") as log:
+        log.write(f"form {a.recipe}, size {size}, seed {seed}, Python {platform.python_version()}, {platform.platform()}\n")
         sys.stdout = English(screen, log, None if a.details else re.compile(r"\[ *\d+:\d\d\]"))
         try:
-            motor.lag(recipe, seed, size, a.name, a.title)
+            motor.lag(recipe, seed, size, a.name, a.title, gjenbruk=a.seed is not None)
             report = maaling.rapport(target)
             print(report)
+        except SystemExit as e:
+            log.write(sprak.oversett(str(e.code)) + "\n")
+            raise
+        except Exception as e:
+            # the log is meant to be sent with a report, so it does not say where on the disk the program lies
+            log.write(traceback.format_exc().replace(ROOT + os.sep, ""))
+            raise SystemExit(f"Something went wrong inside the generator ({type(e).__name__}). This is a bug: please report it "
+                             f"and include this file:\n{logfile}")
         finally:
             sys.stdout = English(screen)
     if not a.details:
@@ -188,7 +207,7 @@ def main():
     p.add_argument("recipe", help="a map form, such as duel or scattered (see: recipes), or a recipe file")
     p.add_argument("--name", required=True, help="file name of the map, and its title in the game")
     p.add_argument("--title", help="title in the game, if it should differ from the file name")
-    p.add_argument("--seed", type=int, help="the same seed gives the same map (default: the first unused one)")
+    p.add_argument("--seed", type=int, help="the same seed gives the same map (default: one you have not used)")
     p.add_argument("--size", type=int, choices=SIZES, help="default: the smallest size that suits the map form")
     p.add_argument("--details", action="store_true", help="show everything the engine reports")
     p.set_defaults(run=cmd_make)

@@ -24,6 +24,7 @@ import time
 import kontroll
 import stier
 import test_sprak
+import test_uten_spill
 
 RASKE = ["duel", "duel_underground", "ring", "scattered"]     # land, under jorden, innsjøer, og hav med kanaler
 TREGE = ["six_realms"]                                        # startes først når alle prøves
@@ -63,6 +64,10 @@ def prøv_ordliste(tmp, data):
     return test_sprak.mangler()
 
 
+def prøv_uten_spill(tmp, data):
+    return test_uten_spill.mangler()
+
+
 def prøv_oppskrifter(tmp, data):
     mappe = kopi(tmp, "recipes")
     kode, tekst = kjør(mappe, data, "check-recipe", os.path.join("recipes", "*.json"))
@@ -99,6 +104,10 @@ def prøv_samme_frø(tmp, data, frø):
         with open(sti, "rb") as f:
             filer.append(f.read())
     feil = [] if filer[0] == filer[1] else ["the same seed gave two different maps"]
+    kode, tekst = kjør(os.path.join(tmp, "same1"), data, "make", "duel", "--name", "Again", "--seed", str(frø))
+    sti = os.path.join(tmp, "same1", "output", "Again.h4c")
+    if kode or not os.path.exists(sti):
+        feil.append("a used seed cannot be used again: " + kort(tekst))
     kode, _ = kjør(os.path.join(tmp, "same1"), data, "make", "duel", "--name", "Test map")
     with open(os.path.join(tmp, "same1", "output", "Test map.h4c"), "rb") as f:
         if not kode or f.read() != filer[0]:
@@ -129,7 +138,8 @@ def main(alle=False, oppsett=False, frø=FRØ):
             vis("setup reads the game", [kort(tekst)] if kode or not os.path.isdir(data) else [])
             if feilet:
                 return feilet
-        prøver = [("dictionary and guide are complete", prøv_ordliste, ()), ("recipes", prøv_oppskrifter, ())]
+        prøver = [("dictionary and guide are complete", prøv_ordliste, ()),
+                 ("seeds, names, logs and damaged files", prøv_uten_spill, ()), ("recipes", prøv_oppskrifter, ())]
         prøver += [(f"map: {f}", lambda t, d, f, frø: lag_kart(t, d, f, "map_" + f, frø)[0], (f, frø)) for f in former]
         prøver += [("same seed, same map; nothing overwritten", prøv_samme_frø, (frø,))]
         arbeidere = max(1, min(6, (os.cpu_count() or 2) // 2))

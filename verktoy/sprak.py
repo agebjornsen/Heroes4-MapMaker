@@ -136,6 +136,8 @@ MELDINGER = {
     "frø {} er brukt før («{}»); prøver et nytt oppsett": "seed {} has been used before (\"{}\"); trying another layout",
     "frø {} er brukt før («{}»); første ledige frø er {}":
         "seed {} has been used before (\"{}\"); the first unused seed is {}",
+    "merk: frø {} er brukt før («{}»); med samme kartform og størrelse blir det samme kart":
+        "note: seed {} has been used before (\"{}\"); with the same form and size you get the same map",
     "fant ikke et oppsett som virker": "found no layout that works; try another seed",
     "områdene {} og {} har ingen felles grense": "zones {} and {} share no border",
     "fant ingen vei for kanalen mellom {} og {}": "found no route for the canal between {} and {}",
@@ -418,6 +420,7 @@ MELDINGER = {
     "(merknad) {}": "(note) {}",
     "hodet kan ikke leses: {}": "the header cannot be read: {}",
     "fila kan ikke pakkes ut: {}": "the file cannot be unpacked: {}",
+    "fila er skadet eller avkortet": "the file is damaged or cut short",
     "terrenget kan ikke leses": "the terrain cannot be read",
     "ikke Winds of War-format (format {}, utvidelse {})": "not the Winds of War format (format {}, expansion {})",
     "ugyldig størrelse {}": "invalid size {}",
